@@ -145,3 +145,19 @@ This section does not claim anything about system accuracy or fairness. That nee
 This note supplements, and does not change, the 18 November audit results or its quality-gate decision. On 20 November, a separate student-authored [Headphone Technical Knowledge Base v1 (Grounded Draft)](../Headphone%20Technical%20Knowledge%20Base%20v1%20(Grounded%20Draft).md) was added to the project. Its progress record lists 80 grounded entries (Pass 1: 31; Pass 2: 49) and about 90 candidate terms still names-only, against a 150-250-entry target. The entries include impedance, driver types, ANC, distortion, and open-/closed-back designs. The draft flags EQ and other terms as unfinished and SBC/AAC primary-source specifications as not yet grounded.
 
 This is progress on FR7 documentation, not a new result from the Week 3 ingestion pipeline. The audit finding that the existing 147 PDF chunks contain no impedance or driver coverage remains true for those chunks; the new draft is not represented in the manifests, has not been ingested, and was not audited by the checks in this report. Review the draft's source support, provenance, rights, privacy, and content before deciding whether to integrate it and rerun pipeline validation.
+
+## Full File Audit (7 december 2026)
+
+The audit covered 56,043 products, 39,033 reviews and 147 text chunks. All reviews matched a product through parent_asin, and no product ID was missing or duplicated. We found 86 duplicate reviews and removed them from the cleaned file.
+
+Review coverage is low. In our extract, 82.59% of products have no review. This does not mean these products were never reviewed, because we scanned only the first 500,000 review rows. The system must not make review-based claims for products without review evidence.
+
+A title-based rule flagged 4,848 products as possible non-headphone items. The accuracy of this rule has not been checked yet.
+
+Cleaning replaced ligatures and redacted text that matched email or phone patterns. A total of 34 chunks were flagged for manual review.
+
+## C1 & C2 close
+C1 and C2 closed. The 5 excluded product records had blank titles, and the 13 excluded reviews had blank text. A revised title rule flagged 8,625 of 56,043 products (15.4%) as possible non-headphone items. In a new sample, 44 of 50 flagged items were not headphones (4 unclear), while 4 of 50 unflagged items were also not headphones. Labels were based on titles only. Flagged products are excluded from retrieval. The text index uses 95 of 147 chunks: all 48 S03 chunks and 4 S04 chunks were removed. Sentences split across pages remain a known limitation.
+
+## C3 & C4
+C3 and C4. No licence is stated for S01 and S02, so they are used for private coursework only and their content is not published. S04 is CC BY 4.0. Ten text chunks were compared with the source PDFs, and their wording and page numbers matched. A pattern-based scan found business support numbers and one author's office number, which are redacted. Personal names in review text were not scanned.

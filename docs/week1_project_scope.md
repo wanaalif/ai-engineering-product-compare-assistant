@@ -45,9 +45,9 @@ This project applies AI engineering, specifically retrieval-augmented generation
 
 ## Initial Project Objectives
 
-- **O1:** To design a document-grounded AI product comparison assistant for the headphones subcategory of consumer electronics, based on public product metadata, customer reviews, and supporting technical reference documents.
-- **O2:** To develop the assistant with hybrid retrieval (keyword plus dense), citation of source products and documents, and guardrails that refuse questions the data cannot support (e.g., current price or stock)
-- **O3:** To evaluate the assistant on retrieval quality, answer faithfulness and citation accuracy, refusal correctness, and latency, against BM25-only and dense-only baselines.
+- **O1:** To design a document-grounded AI product comparison assistant for headphones, based on public product metadata, customer reviews, and supporting technical reference documents.
+- **O2:** To develop the assistant with hybrid retrieval, citation of source products, documents, and guardrails.
+- **O3:** To evaluate the assistant on retrieval quality, answer faithfulness and citation accuracy, refusal correctness, and latency.
 
 ## Target Users
 
