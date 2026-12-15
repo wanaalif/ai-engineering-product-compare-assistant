@@ -1,0 +1,10 @@
+s01_headphones_meta.jsonl 5 excluded: {'blank title': 5}
+s02_headphones_reviews.jsonl 13 excluded: {'blank text': 13}
+Traceback (most recent call last):
+  File "/content/week3_project/close_c1_c2.py", line 43, in <module>
+    P = pd.DataFrame(rows(OUT / "products_clean.jsonl"))
+                     ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/content/week3_project/close_c1_c2.py", line 10, in rows
+    with open(p, encoding="utf-8") as f:
+         ~~~~^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'audit_out/products_clean.jsonl'

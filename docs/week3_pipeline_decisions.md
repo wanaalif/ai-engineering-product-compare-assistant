@@ -100,7 +100,7 @@ The repeatability check (Cell 18) reruns each pipeline and compares source finge
 
 | Output | Location | Committed to GitHub? |
 | --- | --- | --- |
-| Part B prepared S01 and S02 | `data/processed/prepared_meta.jsonl`, `data/processed/prepared_reviews.jsonl` | No (no stated licence); a 20-record sample of each is in `data/samples/` |
+| Part B prepared S01 and S02 | `data/processed/prepared_meta.jsonl`, `data/processed/prepared_reviews.jsonl` | No (no stated licence); the original 20-record samples were removed on 15 December 2026 |
 | Part B prepared S03 to S05 | `data/processed/prepared_text.jsonl` | Yes (open licence, credit kept in each record) |
 | Part B lineage manifest | `data/week3_manifest.json` | Yes |
 | Part C JSON pipeline | `data/pipeline_v1/json/` | Manifest only |
@@ -113,4 +113,12 @@ The full prepared S01 and S02 files stay in the authorised working storage and c
 The [Headphone Technical Knowledge Base v1 (Grounded Draft)](../Headphone%20Technical%20Knowledge%20Base%20v1%20(Grounded%20Draft).md), prepared 20 November, is a separate, student-authored supplement: 80 grounded entries across two passes, with about 90 further terms still names-only. It is not currently an S01-S05 input, is not represented in the manifests, and is not included in the 147-chunk count or the Week 3 repeatability check. Therefore, the latest verified ingestion evidence remains the saved run from 4 November 2026.
 
 No notebook rerun is needed just to update FR7 drafting progress. When the draft is ready to become retrieval data, first settle its source/provenance and rights metadata, assign stable record IDs, define preparation and validation rules, then add it as a distinct input and rerun the relevant pipeline and quality checks. Do not revise the historical Week 3 counts to include it before that run.
+
+## 8. Week 4 Follow-up and Evaluation Preparation (16 December 2026)
+
+The full-file follow-up is recorded in [the Week 4 report](week4_data_quality_report.md). The cleaning pass removed 86 review rows and retained 38,947; all retained reviews link to a product. A later exact `(parent_asin, text)` scan still finds 107 excess repeated-text occurrences, which may include distinct submissions using identical wording and must be reconciled with the deduplication key. A broad scan also flags 19 phone-like numeric patterns and 10 residual HTML-tag matches in the cleaned reviews; these need classification or cleanup. Review coverage remains sparse: 46,288 of 56,043 products (82.59%) have no review in the scanned extract. The revised title screen flags 8,625 products (15.4%); it is an imperfect heuristic, not a confirmed product classification.
+
+The cleaned text index contains 95 of the original 147 chunks after excluding all 48 S03 chunks and four flagged S04 chunks. The separate S06 knowledge-base index is at `data/processed/kb_v1_index.jsonl` and contains 77 records (80 drafted entries less the three FR8 exclusions). Neither artifact changes the historical Week 3 pipeline run or its counts. S06 source claims and rights still need review.
+
+Evaluation preparation has started, but none of the candidate cases are verified and no retrieval or answer-quality evaluation has run. See the status table in [the evaluation criteria](week2_evaluation_criteria.md). S01/S02-derived content remains restricted to private coursework use.
 

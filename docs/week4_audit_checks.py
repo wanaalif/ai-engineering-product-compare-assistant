@@ -5,14 +5,17 @@ Week 4 audit checks for the Product Compare Assistant (Topic 4 lab).
 Reproduces the evidence used in docs/week4_data_quality_report.md.
 It is a read-only check: it does not change or write any data file.
 
-Default run (uses only files that are committed to the repository):
+Default run (checks the prepared text corpus and manifest only):
   python docs/week4_audit_checks.py
 
-Optional full run (needs the full prepared S01 and S02 files, which are NOT committed):
-  python docs/week4_audit_checks.py --full-meta data/processed/prepared_meta.jsonl \
-                                    --full-reviews data/processed/prepared_reviews.jsonl
-The full run turns the "Not Verified" items into results: reference integrity, review coverage
-per product, duplicates, contact details in review text, and accessory-like titles.
+Optional record checks need private S01/S02 inputs, which are not committed:
+  python docs/week4_audit_checks.py --meta <product-jsonl> --reviews <review-jsonl>
+
+Optional full-file checks:
+  python docs/week4_audit_checks.py --full-meta audit_out/products_clean.jsonl \
+                                    --full-reviews audit_out/reviews_clean.jsonl
+The full-file check reports reference integrity, review coverage, duplicates, contact details,
+and accessory-like titles for the supplied files.
 """
 import argparse
 import collections
@@ -66,7 +69,9 @@ def norm(text):
 def check_manifest(text_path, manifest_path):
     title("Provenance: file hash against the lineage manifest")
     manifest = json.load(open(manifest_path, encoding="utf-8"))
-    actual = sha256(text_path)
+    with open(text_path, "rb") as handle:
+        content = handle.read().replace(b"\r\n", b"\n").replace(b"\r", b"\n")
+    actual = hashlib.sha256(content).hexdigest()
     expected = {r["prepared_sha256"] for r in manifest["records"] if r["source_id"] in ("S03", "S04", "S05")}
     print("prepared_text.jsonl SHA-256:", actual)
     print("matches manifest (S03, S04, S05):", expected == {actual})
@@ -80,13 +85,15 @@ def check_v1(text_rows, meta_rows, review_rows, source_sha):
         and not_blank(r.get("licence")) and not_blank(r.get("text"))
         and isinstance(r.get("page"), int) and r["page"] >= 1
         and r.get("source_sha256") == source_sha.get(r.get("source_id")))]
-    bad_meta = [r.get("record_id") for r in meta_rows if not (
-        not_blank(r.get("record_id")) and not_blank(r.get("parent_asin")) and r.get("source_id") == "S01" and not_blank(r.get("title")))]
-    bad_rev = [r.get("record_id") for r in review_rows if not (
-        not_blank(r.get("record_id")) and not_blank(r.get("parent_asin")) and r.get("source_id") == "S02" and not_blank(r.get("text")))]
     print(f"text chunks: {len(text_rows) - len(bad_text)} pass / {len(text_rows)} tested; fails: {bad_text}")
-    print(f"product records: {len(meta_rows) - len(bad_meta)} pass / {len(meta_rows)} tested; fails: {bad_meta}")
-    print(f"review records: {len(review_rows) - len(bad_rev)} pass / {len(review_rows)} tested; fails: {bad_rev}")
+    if meta_rows is not None:
+        bad_meta = [r.get("record_id") for r in meta_rows if not (
+            not_blank(r.get("record_id")) and not_blank(r.get("parent_asin")) and r.get("source_id") == "S01" and not_blank(r.get("title")))]
+        print(f"product records: {len(meta_rows) - len(bad_meta)} pass / {len(meta_rows)} tested; fails: {bad_meta}")
+    if review_rows is not None:
+        bad_rev = [r.get("record_id") for r in review_rows if not (
+            not_blank(r.get("record_id")) and not_blank(r.get("parent_asin")) and r.get("source_id") == "S02" and not_blank(r.get("text")))]
+        print(f"review records: {len(review_rows) - len(bad_rev)} pass / {len(review_rows)} tested; fails: {bad_rev}")
 
 
 def screen_titles(rows):
@@ -175,14 +182,22 @@ def check_full(meta_path, review_path):
     title("FULL FILES: reference integrity, review coverage, duplicates, contact details")
     products = {}
     accessory_like = 0
+    suspect_flags = 0
+    suspect_flag_rows = 0
     total = 0
     for rec in iter_jsonl(meta_path):
         total += 1
         products[rec["parent_asin"]] = rec
-        if rec.get("title") and (ACCESSORY_WORDS.search(rec["title"]) or not HEADPHONE_WORDS.search(rec["title"])):
+        if "product_type_suspect" in rec:
+            suspect_flag_rows += 1
+            suspect_flags += bool(rec["product_type_suspect"])
+        elif rec.get("title") and (ACCESSORY_WORDS.search(rec["title"]) or not HEADPHONE_WORDS.search(rec["title"])):
             accessory_like += 1
     print(f"products: {total} records, {len(products)} distinct parent_asin")
-    print(f"titles nominated by the accessory screen: {accessory_like} ({accessory_like / max(total, 1):.1%}); confirm a random 50 by hand")
+    if suspect_flag_rows == total:
+        print(f"products flagged by product_type_suspect: {suspect_flags} ({suspect_flags / max(total, 1):.1%})")
+    else:
+        print(f"products nominated by the legacy title screen: {accessory_like} ({accessory_like / max(total, 1):.1%}); confirm a random 50 by hand")
 
     reviews = 0
     orphans = 0
@@ -205,8 +220,8 @@ def check_full(meta_path, review_path):
     print(f"reviews: {reviews}; orphan reviews (parent_asin not in products): {orphans}")
     with_reviews = len(per_product)
     print(f"products with at least one review: {with_reviews} of {len(products)} ({with_reviews / max(len(products), 1):.1%}); without: {len(products) - with_reviews}")
-    dup = sum(c - 1 for c in text_seen.values() if c > 1)
-    print(f"duplicate reviews (same product and same text): {dup}")
+    repeated_text = sum(c - 1 for c in text_seen.values() if c > 1)
+    print(f"repeated review-text occurrences (same product and text; may not be duplicate submissions): {repeated_text}")
     print(f"reviews with HTML tags left: {html_left} | with an email address: {emails} | with a phone-like number: {phones}")
     print("rating distribution:", {k: f"{v / max(reviews, 1):.1%}" for k, v in sorted(ratings.items())})
     groups = {"1-9 ratings": 0, "10-99 ratings": 0, "100+ ratings": 0}
@@ -223,23 +238,31 @@ def check_full(meta_path, review_path):
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--text", default="data/processed/prepared_text.jsonl")
-    parser.add_argument("--meta", default="data/samples/prepared_meta_sample.jsonl")
-    parser.add_argument("--reviews", default="data/samples/prepared_reviews_sample.jsonl")
+    parser.add_argument("--meta")
+    parser.add_argument("--reviews")
     parser.add_argument("--manifest", default="data/week3_manifest.json")
     parser.add_argument("--full-meta")
     parser.add_argument("--full-reviews")
     args = parser.parse_args()
 
-    text_rows, meta_rows, review_rows = read_jsonl(args.text), read_jsonl(args.meta), read_jsonl(args.reviews)
+    if bool(args.meta) != bool(args.reviews):
+        parser.error("--meta and --reviews must be supplied together")
+    if bool(args.full_meta) != bool(args.full_reviews):
+        parser.error("--full-meta and --full-reviews must be supplied together")
+
+    text_rows = read_jsonl(args.text)
+    meta_rows = read_jsonl(args.meta) if args.meta else None
+    review_rows = read_jsonl(args.reviews) if args.reviews else None
     source_sha = check_manifest(args.text, args.manifest)
     check_v1(text_rows, meta_rows, review_rows, source_sha)
-    check_v2(meta_rows)
     check_text(text_rows)
-    check_samples(meta_rows, review_rows)
+    if meta_rows is not None:
+        check_v2(meta_rows)
+        check_samples(meta_rows, review_rows)
     if args.full_meta and args.full_reviews:
         check_full(args.full_meta, args.full_reviews)
     else:
-        print("\n(Full-file checks skipped. Pass --full-meta and --full-reviews to run them.)")
+        print("\n(Record checks require --meta and --reviews; full-file checks require --full-meta and --full-reviews.)")
 
 
 if __name__ == "__main__":

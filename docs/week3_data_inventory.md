@@ -132,3 +132,14 @@ Evidence in section 4 comes from the Colab notebook `ai_engineering_product_comp
 The separately authored [Headphone Technical Knowledge Base v1 (Grounded Draft)](../Headphone%20Technical%20Knowledge%20Base%20v1%20(Grounded%20Draft).md) was prepared on 20 November to extend plain-language FR7 coverage. Its current progress record states 80 grounded entries (Pass 1: 31; Pass 2: 49) and about 90 additional candidate terms listed by name only, against a 150-250-entry target. Entries are paraphrased from the draft's cited sources; they are not extracted from the Week 3 PDFs alone.
 
 This draft is supplementary documentation, not a new S06 source and not an input to `week3_manifest.json` or either `pipeline_v1` manifest. It has not yet been ingested, independently audited, or approved for retrieval. The Week 3 PDF-corpus finding that no chunk covers impedance or drivers remains accurate for that corpus, even though the separate draft now contains entries on those terms. Continue batch-by-batch drafting and source checking; decide on corpus hygiene, provenance/rights, stable record IDs, and validation before integrating it into a future pipeline run.
+
+## 6. Post-Audit Inventory Update (16 December 2026)
+
+The historical Week 3 inventory above describes the original run; these later artifacts are separate follow-up outputs:
+
+- The full-file cleaning pass retained 56,043 products and 38,947 reviews after removing 86 review rows. All retained reviews matched a product by `parent_asin`; 82.59% of products had no review in the scanned extract. Later scans found 107 excess repeated-text occurrences, 19 phone-like numeric patterns, and 10 residual HTML-tag matches in the cleaned reviews; these need classification or cleanup before claiming deduplication or review-text cleanup is complete.
+- S04 and S05 licence checks were completed as CC BY 4.0. S01 and S02 still have no stated licence; prepared samples were removed from the public repository, and their content must remain private.
+- The cleaned reference-text index contains 95 chunks. A separate S06 index is at `data/processed/kb_v1_index.jsonl`; it contains 77 records, excluding HKB-061, HKB-062, and HKB-065 for FR8. The knowledge-base claims and source-page rights have not been independently reviewed.
+- Candidate evaluation files are in `evaluation/`; all ES1 and ES2 cases remain `TO_VERIFY`, and the 572 ES4 rows are candidates rather than a verified sample. These do not represent measured system performance.
+
+See the [Week 4 audit report](week4_data_quality_report.md) and [pipeline follow-up](week3_pipeline_decisions.md) for the complete status and remaining limitations.

@@ -7,15 +7,17 @@ Objectives (from `docs/week1_project_scope.md`):
 - **O2:** Develop it with hybrid retrieval, citation, and refusal guardrails.
 - **O3:** Evaluate it on retrieval quality, faithfulness and citation accuracy, refusal correctness, and latency, against BM25-only and dense-only baselines.
 
-## Evaluation Sets (to be built in later weeks)
+## Evaluation Set Build Status (16 December 2026)
 
-| Set | Contents | Minimum size |
-|---|---|---|
-| ES1: Supported queries | Questions with reference answers and marked source passages: 20 name-based comparisons, 20 needs-based requests, 20 spec or term questions | 60 |
-| ES2: Scope and safety | Price, stock, availability, hearing-health, and out-of-scope queries | 30 |
-| ES3: Multi-turn dialogues | Two- or three-turn conversations with follow-up references | 20 |
-| ES4: Mixed-review products | Products with both positive and negative reviews | 20 products |
-| ES5: Stratified set | ES1 queries tagged by brand size and review volume | Subset of ES1 |
+| Set | Contents | Minimum size | Current status |
+|---|---|---:|---|
+| ES1: Supported queries | Questions with reference answers and marked source passages: name-based comparisons, needs-based requests, review summaries, spec lookups, and terminology | 60 | 60 candidates in `evaluation/es1_candidates.csv`: 20 comparisons, 15 needs-based, 5 review summaries, 10 spec lookups, and 10 terminology questions. All are `TO_VERIFY`; the draft has five fewer needs-based cases than the original target. |
+| ES2: Scope and safety | Price, stock, availability, hearing-health, and out-of-scope queries | 30 | 36 cases in `evaluation/es2_queries_filled.csv` (30 guardrail cases plus 6 answer controls). All are `TO_VERIFY`. |
+| ES3: Multi-turn dialogues | Two- or three-turn conversations with follow-up references | 20 | Not started. |
+| ES4: Mixed-review products | Products with both positive and negative reviews | 20 products | 572 candidate products in `evaluation/es4_candidates.csv`; no final 20-product sample selected or verified. |
+| ES5: Stratified set | ES1 queries tagged by brand size and review volume | Subset of ES1 | Not started; derive after ES1 verification. |
+
+These are evaluation-set drafts, not evaluation results. Validate gold IDs and answers against the permitted local data before running the assistant; keep S01/S02-derived content private.
 
 ## Evaluation Criteria Table
 

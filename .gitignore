@@ -1,2 +1,14 @@
 .obsidian/
 PROJECT.md
+
+# --- Data: no licence (S01/S02) ---
+audit_out/products_clean.jsonl
+audit_out/reviews_clean.jsonl
+data/processed/prepared_meta.jsonl
+data/processed/prepared_reviews.jsonl
+
+# --- Junk ---
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+*.bak

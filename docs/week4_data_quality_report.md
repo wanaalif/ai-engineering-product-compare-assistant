@@ -9,7 +9,7 @@ Labels used: **Observed** = checked in a file, log, or script output. **Inferred
 The Product Compare Assistant helps online shoppers compare headphones. The later AI task is retrieval-augmented generation: find evidence in product text, customer reviews, and reference papers, then write a comparison that cites its sources.
 
 | Item | Record |
-|---|---|
+|---|---|---|
 | Two Topic 2 requirements | **FR1:** compare named headphones (features, specifications, review-based strengths and weaknesses). It needs product text (S01) and review text (S02), linked by `parent_asin`. **FR4:** give a source reference for every claim. It needs a stable ID on every record (`record_id`, `parent_asin`; DOI and page for papers). I chose them because FR1 is the comparison that solves the problem statement, and FR4 is the grounding that objectives O1 and O2 promise. |
 | Pathways audited | D (JSON records: S01 products, S02 reviews) and A (PDF text: S03, S04, S05) |
 | Audited outputs (Part B) | `data/processed/prepared_meta.jsonl` (56,043 records, SHA-256 `dc0e5179…`), `data/processed/prepared_reviews.jsonl` (39,033 records, `597ff358…`), `data/processed/prepared_text.jsonl` (147 chunks, `f4e08cf3…`) |
@@ -127,18 +127,20 @@ This section does not claim anything about system accuracy or fairness. That nee
 | E1 | Lineage manifest and Part B record of each source and output | `data/week3_manifest.json` |
 | E2 | Part C pipeline manifests (same hashes as Part B) | `data/pipeline_v1/json/pipeline_manifest.json`, `data/pipeline_v1/documents/pipeline_manifest.json` |
 | E3 | Week 3 run evidence and notebook outputs (Cells 9 to 12, 18, 19) | `notebooks/week3_pipeline.ipynb`, `docs/week3_data_inventory.md` |
-| E4 | Audit script output on the committed files (V1, V2 screen, ligatures, terms, samples) | `docs/week4_audit_checks.py` (run: `python docs/week4_audit_checks.py`) |
+| E4 | Original sample-audit results and later full-file summary | `docs/week4_audit_checks.py` and local-only `audit_out/audit_report.json`; removed S01/S02 samples cannot be rerun |
 
-## Appendix B: Not Verified Items and the Smallest Next Check
+## Appendix B: Open Items After Follow-Up
 
-| N.V. item | Smallest next check |
+| Item | Current status | Next step / limit |
 |---|---|
-| Licence of S01 and S02 | Read the dataset authors' terms (dataset paper and project page) and record the answer in the inventory |
-| CC BY version of S04 and S05 | Read the copyright note in each PDF |
-| Reasons for the 5 excluded S01 records and 13 excluded S02 records | Print their IDs in the notebook and inspect them (they may be valid exceptions) |
-| Reference integrity, review coverage, duplicates, contact details in review text (full files) | `python docs/week4_audit_checks.py --full-meta data/processed/prepared_meta.jsonl --full-reviews data/processed/prepared_reviews.jsonl` |
-| Non-headphone share in the full S01 file | Take 50 random titles from the full file and judge them by hand |
-| Accuracy of chunks against the PDFs | Compare 10 random chunks with the PDF pages |
+| Licence of S01 and S02 | No licence stated; private coursework use only | Do not publish their content or derived review text; ask the lecturer or rights holder before any broader use |
+| Product-type accuracy | Revised title screen and manual samples completed; the exact population error rate is unknown | Keep the suspect flag and manual review; the screen can miss non-headphones |
+| Repeated review text | 107 excess `(parent_asin, text)` occurrences remain in the cleaned file | Reconcile with the deduplication rule; identical text may come from distinct submissions |
+| Phone-like review text | A broad detector flags 19 numeric patterns after cleaning | Manually classify candidates before treating them as remaining personal contact details |
+| Review markup | The audit finds 10 HTML-tag matches after cleaning | Inspect and remove any remaining markup without altering review meaning |
+| Personal names in review text | Not scanned | Keep review text private and avoid publishing it |
+| S06 claim support and source-page rights | Not independently checked | Verify claims against cited pages and check source terms before broader use |
+| Text-chunk fidelity | Ten chunks matched source wording and page numbers | Page-boundary sentence splits remain a limitation |
 
 ## 9. Post-Audit FR7 Progress Note (21 November 2026)
 
@@ -161,3 +163,22 @@ C1 and C2 closed. The 5 excluded product records had blank titles, and the 13 ex
 
 ## C3 & C4
 C3 and C4. No licence is stated for S01 and S02, so they are used for private coursework only and their content is not published. S04 is CC BY 4.0. Ten text chunks were compared with the source PDFs, and their wording and page numbers matched. A pattern-based scan found business support numbers and one author's office number, which are redacted. Personal names in review text were not scanned.
+
+## FR7 knowledge base v1 update
+The draft has 80 entries. The generated index currently contains 77 records, excluding HKB-061, HKB-062, and HKB-065 for FR8. The earlier figure of 75 is not supported by the current index artifact. The original target of 150–250 entries is left as future work.
+
+## 10. Status Reconciliation (16 December 2026)
+
+This update records the current follow-up artifacts; it does not change the historical Week 3 results or the conditional private-coursework quality gate.
+
+| Area | Latest observed status |
+|---|---|
+| Full-file S01/S02 checks | 56,043 products and 39,033 prepared reviews were checked. There were no missing or duplicate product IDs and no orphan reviews. The cleaning pass removed 86 review rows, leaving 38,947. A later exact `(parent_asin, text)` scan still finds 107 excess repeated-text occurrences; these may include distinct submissions and need reconciliation against the deduplication key. |
+| Review evidence | 46,288 of 56,043 products (82.59%) have no review in the scanned extract. All retained reviews match via `parent_asin`; the extract still covers only the first 500,000 source review rows. |
+| Product-type screen | Revised title rules flag 8,625 products (15.4%). In the reported sample, 44/50 flagged products were not headphones (4 unclear); 4/50 unflagged products were also not headphones. This remains a title-based screen, not a verified classification. |
+| Text index and privacy | The index contains 95 of 147 text chunks: all 48 S03 chunks and four flagged S04 chunks were excluded. Email/phone-pattern redaction was applied. A broad follow-up detector flags 19 phone-like numeric patterns and 10 HTML-tag matches in cleaned reviews; they have not been classified or cleaned. Review text was not checked for personal names. |
+| Rights and samples | S04 and S05 were confirmed as CC BY 4.0. S01/S02 still have no stated licence and remain private-coursework-only; prepared sample files were removed from the public repository. |
+| S06 knowledge base | The draft has 80 entries. `data/processed/kb_v1_index.jsonl` currently contains 77 records, excluding HKB-061, HKB-062, and HKB-065 under FR8. The current artifact does not show two additional low-confidence exclusions; source claims and source-page rights remain to be checked. |
+| Evaluation preparation | ES1 has 60 candidate cases and ES2 has 36 cases including six answer controls; every case is `TO_VERIFY`. ES4 has 572 mixed-review candidates, not a selected or verified 20-product set. ES3/ES5 and all system-level evaluation are outstanding. |
+
+The evaluation candidates and S01/S02-derived artifacts are for private coursework use only. No retrieval or answer-quality results should be inferred from candidate-set construction.

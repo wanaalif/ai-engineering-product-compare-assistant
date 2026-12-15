@@ -123,99 +123,99 @@ Prepared 20 Nov 2026 for the headphone product-compare RAG assistant.
 
 #### HKB-010 SBC
 
-- **Definition:** The mandatory codec of Classic Bluetooth audio. \[S32\]
-- **Consumer Meaning:** The universal fallback codec. \[S32\]
-- **Technical Notes:** Maximum bit rate stated as 328 kbps by S9. SIG-derived comparisons cite 240 kbps. \[S9\]\[S33\]
+- **Definition:** Subband Codec (SBC) is the baseline and mandatory Bluetooth audio codec supported by Bluetooth audio devices. [S12][S41]
+- **Consumer Meaning:** SBC serves as the universal fallback codec when higher-tier codecs are unavailable. [S12][S41]
+- **Technical Notes:** Commonly cited specifications include bit rates up to approximately 328 kbps and sampling rates up to 48 kHz. Latency is generally higher than low-latency codec variants. [S9][S12][S41]
 - **Common Marketing Claims:** n/g
-- **Comparison Guidance:** Treat as the baseline.
-- **Cautions:** Figures conflict between sources. Use as indicative only.
-- **Sources:** S9, S32, S33 | **Confidence:** C (0.60)
+- **Comparison Guidance:** Use SBC as the baseline when comparing Bluetooth codec support and performance. [S12]
+- **Cautions:** Actual sound quality and latency depend heavily on implementation and source devices. [S32][S41]
+- **Sources:** S9, S12, S32, S41 | **Confidence:** B- (0.68)
 
 #### HKB-011 AAC
 
-- **Definition:** A widely supported Bluetooth codec. Apple headphones communicate via AAC. \[S41\]
-- **Consumer Meaning:** The main option on iPhones. \[S8\]
-- **Technical Notes:** Maximum rate quoted at 250-320 kbps depending on implementation. \[S41\]
-- **Common Marketing Claims:** n/g
-- **Comparison Guidance:** Needs support on both devices. Confirm each end.
-- **Cautions:** Single secondary source for the numbers. Retrieve a primary spec before use.
-- **Sources:** S8, S41 | **Confidence:** C (0.50)
+- **Definition:** Advanced Audio Coding (AAC) is a Bluetooth audio codec commonly used by Apple devices and supported by many wireless headphones. [S12][S41]
+- **Consumer Meaning:** AAC is typically the primary Bluetooth codec used by Apple devices and often provides the best codec compatibility on iPhones and iPads. [S12]
+- **Technical Notes:** AAC performance depends on the source device and implementation, with notable differences reported between Apple and Android devices. [S41]
+- **Common Marketing Claims:** "AAC support", "Apple compatible". [S12]
+- **Comparison Guidance:** Verify AAC support on both the source device and headphones. [S12]
+- **Cautions:** AAC performance can vary substantially across platforms and devices. Results observed on Apple devices may not translate directly to Android devices. [S41]
+- **Sources:** S12, S41 | **Confidence:** B- (0.70)
 
 #### HKB-012 aptX
 
 - **Definition:** Qualcomm codec. Vendor table: 16-bit, 384 kbps at 48 kHz (325 at 44.1 kHz), THD+N -85 dB, SNR 93 dB, response 20 Hz-22.7 kHz. \[S6\]
-- **Consumer Meaning:** Needs aptX in both the source and the headphones. \[S7\]
+- **Consumer Meaning:** Requires aptX support on both the source device and headphones. [S7]\[S41\]
 - **Technical Notes:** Third parties cite 352 kbps. \[S9\]
 - **Common Marketing Claims:** n/g
-- **Comparison Guidance:** Use the vendor table for spec comparison. \[S6\]
+- **Comparison Guidance:** Compare codec support and device compatibility rather than relying solely on advertised specifications. \[S41\]
 - **Cautions:** Vendor figures are claims, not measurements.
-- **Sources:** S6, S7, S9 | **Confidence:** B (0.78)
+- **Sources:** S6, S7, S9, S41 | **Confidence:** B (0.78)
 
 #### HKB-013 aptX HD
 
 - **Definition:** Qualcomm codec with 24-bit support. Vendor table: 570 kbps, THD+N -90 dB, SNR 129 dB. \[S6\]
-- **Consumer Meaning:** Introduced 2016. Falls back to classic aptX when needed. \[S14\]\[S13\]
-- **Technical Notes:** Others cite 576 kbps. Sample-rate claims conflict: 48 kHz \[S9\] versus up to 96 kHz \[S8\]. \[S8\]\[S9\]
+- **Consumer Meaning:** Intended for higher-fidelity music playback than standard aptX. \[S12]\[S14\]\[S13\]
+- **Technical Notes:** Others cite 576 kbps. Sample-rate claims conflict: 48 kHz \[S9\] versus up to 96 kHz \[S8\]. \[S8\]\[S9\] Independent testing found aptX HD among the strongest-performing Bluetooth codecs for audio quality, though still not equivalent to wired transmission. \[S41\]
 - **Common Marketing Claims:** "Hi-res" labeling by some outlets. \[S13\]
 - **Comparison Guidance:** Supplanted by aptX Adaptive. \[S13\]
 - **Cautions:** Treat sample-rate claims as unresolved.
-- **Sources:** S6, S8, S9, S13, S14 | **Confidence:** C (0.65)
+- **Sources:** S6, S8, S9, S12, S13, S14, S41 | **Confidence:** C (0.65)
 
 #### HKB-014 aptX Low Latency
 
-- **Definition:** Low-delay aptX variant: 16-bit, 352 kbps. \[S6\]
-- **Consumer Meaning:** For gaming and video sync. Latency about 38-40 ms versus up to 320 ms on other codecs. \[S13\]\[S8\]
-- **Technical Notes:** Latency depends on devices. \[S13\]
+- **Definition:** A low-latency variant of aptX designed to reduce Bluetooth audio delay. [S6][S41]
+- **Consumer Meaning:** Intended for gaming, video viewing, and applications where audio synchronization matters. [S13][S41]
+- **Technical Notes:** Can provide substantially lower latency than SBC and standard aptX when supported by both devices. [S41]
 - **Common Marketing Claims:** n/g
-- **Comparison Guidance:** Needs both devices to support it.
-- **Cautions:** Figures are approximate.
-- **Sources:** S6, S8, S13 | **Confidence:** B (0.75)
+- **Comparison Guidance:** Both the source device and headphones must support aptX Low Latency. [S41]
+- **Cautions:** Actual latency varies by device, implementation, and test conditions. [S13][S41]
+- **Sources:** S6, S8, S13, S41 | **Confidence:** B+ (0.82)
 
 #### HKB-015 aptX Adaptive
 
 - **Definition:** Qualcomm codec with variable bit rate that adapts to connection quality. Vendor table: 24-bit, 276-420 kbps. \[S6\]\[S7\]
 - **Consumer Meaning:** Aims to avoid dropouts and keep lip sync. \[S14\]
-- **Technical Notes:** Another source quotes 279-420 kbps and up to 24-bit/96 kHz. \[S8\]
+- **Technical Notes:** Replaces separate aptX HD and aptX Low Latency approaches by dynamically balancing audio quality and latency. \[S12\]
 - **Common Marketing Claims:** Low-latency gaming and glitch-free audio. \[S7\]
 - **Comparison Guidance:** Treat as the current successor to aptX HD and LL. \[S8\]
 - **Cautions:** Vendor claims.
-- **Sources:** S6, S7, S8, S14 | **Confidence:** B (0.80)
+- **Sources:** S6, S7, S12, S14 | **Confidence:** B (0.80)
 
 #### HKB-016 aptX Lossless
 
 - **Definition:** Extension of aptX Adaptive, exclusive to Snapdragon Sound. \[S7\]\[S8\]
 - **Consumer Meaning:** Needs Snapdragon Sound support on both ends. \[S7\]
-- **Technical Notes:** Lossless at 16-bit/44.1 kHz, lossy up to 24-bit/96 kHz, dynamic 140 kbps to over 1 Mbps. \[S8\] Qualcomm cites up to 24-bit/96 kHz. \[S7\]
+- **Technical Notes:** Lossless at 16-bit/44.1 kHz, lossy up to 24-bit/96 kHz, dynamic 140 kbps to over 1 Mbps. \[S8\] Qualcomm cites up to 24-bit/96 kHz. \[S7\]\[S12\]
 - **Common Marketing Claims:** Streams audio exactly as intended. \[S7\]
 - **Comparison Guidance:** Confirm the product is Snapdragon Sound certified.
 - **Cautions:** Claims differ in how lossless is defined.
-- **Sources:** S7, S8 | **Confidence:** B (0.72)
+- **Sources:** S7, S8, S12 | **Confidence:** B (0.72)
 
 #### HKB-017 LDAC
 
 - **Definition:** Sony codec, up to 990 kbps. Modes: 330/660/990 kbps; adaptive default switches by connection strength. \[S10\]\[S9\]\[S12\]
-- **Consumer Meaning:** Sony certifies it for Hi-Res Audio Wireless at 990 kbps. \[S10\]
-- **Technical Notes:** 909 kbps applies to 44.1/88.2 kHz. \[S12\] Tests found only the 990 mode meets hi-res frequency criteria, and the 330 mode measured worse than CD quality. \[S11\]
+- **Consumer Meaning:** Sony certifies it for Hi-Res Audio Wireless at 990 kbps. \[S10\] 
+- **Technical Notes:** LDAC dynamically switches among lower and higher bit-rate modes depending on connection quality. \[S12\] Tests found only the 990 mode meets hi-res frequency criteria, and the 330 mode measured worse than CD quality. \[S11\]
 - **Common Marketing Claims:** Hi-Res and "3x data". \[S10\]
 - **Comparison Guidance:** Check which mode actually runs. \[S12\]
-- **Cautions:** Can fall to 330 kbps in crowded radio environments. \[S41\]
-- **Sources:** S9, S10, S11, S12, S41 | **Confidence:** A (0.85)
+- **Cautions:** Real-world quality depends on the active transmission mode. Lower fallback modes may operate much closer to conventional Bluetooth codecs than the maximum 990 kbps mode. \[S12\]
+- **Sources:** S9, S10, S11, S12| **Confidence:** A (0.85)
 
 #### HKB-018 LC3
 
 - **Definition:** Mandatory codec of LE Audio, also designed for low power. \[S1\]\[S5\]
-- **Consumer Meaning:** Better quality at lower rates than SBC, per SIG comparison (160 vs 240 kbps). \[S33\]
-- **Technical Notes:** Designed by Fraunhofer. \[S34\] May later be optional on Classic. \[S1\]
+- **Consumer Meaning:** Better quality at lower rates than SBC, per SIG comparison (160 vs 240 kbps). \[S33\] LC3 is intended as a more efficient successor to SBC and can provide comparable audio quality at lower bit rates. \[S12\]
+- **Technical Notes:** Designed by Fraunhofer. May later be optional on Classic. \[S1\] Supports a wider range of operating bit rates and can be implemented with bit depths up to 32-bit according to secondary sources. \[S12\]
 - **Common Marketing Claims:** n/g
 - **Comparison Guidance:** Look for LE Audio support, not just a version number.
 - **Cautions:** Quality claims come from SIG-derived material.
-- **Sources:** S1, S5, S33, S34 | **Confidence:** A (0.85)
+- **Sources:** S1, S5, S12, S33 | **Confidence:** A (0.85)
 
 #### HKB-019 Hi-Res Audio Wireless
 
-- **Definition:** Japan Audio Society certification. LDAC and LHDC were the only certified codecs per the Wikipedia article. \[S12\]
+- **Definition:** Hi‑Res Audio Wireless is a certification program from the Japan Audio Society (JAS) for qualifying Bluetooth audio technologies. \[S12\]
 - **Consumer Meaning:** A badge, not a guarantee of identical-to-source audio. \[S11\]
-- **Technical Notes:** Sony says LDAC meets the requirement at 990 kbps. \[S10\]
+- **Technical Notes:** LDAC and LHDC are cited as the primary Bluetooth codecs carrying Hi‑Res Audio Wireless certification. \[S12\]
 - **Common Marketing Claims:** "Hi-Res" on packaging. \[S10\]
 - **Comparison Guidance:** Verify codec and mode.
 - **Cautions:** Tests say Bluetooth cannot pass hi-res content unaltered. \[S11\]
@@ -327,13 +327,13 @@ Prepared 20 Nov 2026 for the headphone product-compare RAG assistant.
 
 #### HKB-030 Multipoint
 
-- **Definition:** Pairing that lets headphones switch between two source devices. \[S42\]
-- **Consumer Meaning:** Use a phone and laptop without re-pairing. \[S42\]
-- **Technical Notes:** Reliability varies by chipset. \[S29\]
-- **Common Marketing Claims:** "Seamless switching". \[S42\]
-- **Comparison Guidance:** Check how many devices connect at once and whether audio switches automatically.
-- **Cautions:** Not defined by a primary source in this pass. Related "dual audio" is different. \[S28\]\[S48\]
-- **Sources:** S28, S29, S42, S48 | **Confidence:** C (0.50)
+- **Definition:** A Bluetooth feature that allows one pair of headphones to maintain connections with two source devices and switch between them as needed. [S42][S113]
+- **Consumer Meaning:** Lets users move between devices such as a phone and laptop without repeatedly re-pairing headphones. [S42][S113]
+- **Technical Notes:** Multipoint behavior varies by implementation. Some devices switch automatically between sources, while others require manual intervention or pausing audio. [S113]
+- **Common Marketing Claims:** "Multipoint", "Dual Device Connection", "Seamless Switching". [S42][S113]
+- **Comparison Guidance:** Verify the number of simultaneous device connections and whether switching is automatic or manual. [S113]
+- **Cautions:** Multipoint does not mean audio from two devices plays simultaneously. It is different from Dual Audio, which sends one source to multiple receivers. [S113]
+- **Sources:** S28, S29, S42, S48, S113 | **Confidence:** B- (0.72)
 
 #### HKB-031 IP Rating
 
@@ -391,7 +391,7 @@ Prepared 20 Nov 2026 for the headphone product-compare RAG assistant.
 - S9 Android Authority, Sony LDAC. https://www.androidauthority.com/sony-ldac-codec-790690/
 - S10 Sony, LDAC. https://www.sony.co.jp/en/Products/LDAC/
 - S11 SoundGuys, LDAC isn't Hi-Res. https://www.soundguys.com/the-ultimate-guide-to-bluetooth-headphones-aac-vs-sbc-20026/
-- S12 Wikipedia, LDAC (mirror). https://en.wikipedia-on-ipfs.org/wiki/LDAC\_(codec)
+- S12 PCMag, Bluetooth codecs. https://www.pcmag.com/how-to/what-are-bluetooth-codecs-a-guide-to-everything-from-aac-to-sbc
 - S13 Digital Trends, aptX codecs. https://www.digitaltrends.com/home-theater/what-is-aptx-qualcomm-bluetooth-codecs-explained/
 - S14 Yamaha, aptX. https://hub.yamaha.com/aptx-the-next-level-of-bluetooth-audio/
 - S15 Shure, Specifications explained. https://www.shure.com/en-US/insights/earphone-headphone-specifications-explained
@@ -413,14 +413,13 @@ Prepared 20 Nov 2026 for the headphone product-compare RAG assistant.
 - S31 Trusted Reviews, Bluetooth 5.2. https://www.trustedreviews.com/explainer/what-is-bluetooth-5-2-4515024
 - S32 freeCodeCamp, LE Audio handbook. https://freecodecamp.org/news/the-bluetooth-le-audio-handbook
 - S33 All About Circuits, LE Audio. https://www.allaboutcircuits.com/news/bluetooth-le-audio-set-to-tune-up-hearable-experience/
-- S34 ST Wiki, LE Audio intro. https://wiki.st.com/stm32mcu/wiki/Connectivity:Introduction\_to\_Bluetooth\_LE\_Audio
 - S35 Jabra, IP ratings. https://www.jabra.com/blog/waterproof-or-water-resistant-whats-behind-an-ip-rating/
 - S36 RTINGS, IP ratings. https://rtings.com/headphones/learn/ip-ratings
 - S37 Huawei FreeArc specs. https://consumer.huawei.com/bd/audio/freearc/specs
 - S38 Bang & Olufsen support, IP57. https://support.bang-olufsen.com/hc/en-us/articles/40069093295505
 - S39 Reviewed, IP ratings. https://reviewed.com/headphones/features/what-do-waterproof-and-water-resistant-really-mean
 - S40 HeadphonesAddict, IP rating. https://headphonesaddict.com/ip-rating-explained/
-- S41 Spider's Web, lossless over Bluetooth (2026). https://spidersweb.pl/2026/06/streaming-bezstratny-dzwiek-lossless-bluetooth-jakosc.html
+- S41 Soundguys, Ultimate guide to bluetooth headphone. https://www.soundguys.com/ultimate-guide-to-bluetooth-headphones-20019/
 - S42 Shokz, 5.3 vs 5.4. https://ca.shokz.com/blogs/news/bluetooth-5-3-vs-5-4
 - S44 HeadphonesAddict, Drivers. https://headphonesaddict.com/headphone-drivers-explained/
 - S46 MathWorks, Bluetooth LE Audio. https://au.mathworks.com/help/bluetooth/ug/bluetooth-le-audio.html
@@ -591,13 +590,13 @@ Same template and confidence rubric as Section 0. Source IDs S49 onward are in S
 
 #### HKB-047 AI Noise Reduction (Calls)
 
-- **Definition:** A neural network trained to recognize voice and separate it from wind, traffic and keyboard sounds in the microphone signal. \[S82\]
-- **Consumer Meaning:** Cleans your voice before it leaves the device. \[S82\]
-- **Technical Notes:** Works on any app, since it is applied before transmission. \[S82\]
-- **Common Marketing Claims:** "AI" call noise reduction. \[S82\]
-- **Comparison Guidance:** Compare call recordings.
-- **Cautions:** Vendor-only source. Treat as unverified. \[S82\]
-- **Sources:** S82 | **Confidence:** C (0.50)
+- **Definition:** AI-powered call processing that uses a trained model to separate speech from background noise and suppress unwanted sounds during calls.  \[S82\] \[S84\] 
+- **Consumer Meaning:** Makes voice calls clearer by reducing background noise.  \[S82\] \[S84\] 
+- **Technical Notes:** Typically operates on call audio before transmission; some implementations also clean incoming audio. Can be software- or device-based. \[S82\] \[S84\] 
+- **Common Marketing Claims:** "AI noise cancellation", "AI call noise reduction", "voice isolation", "clear calls". \[S82\] \[S84\] 
+- **Comparison Guidance:** Compare call recordings for voice clarity and background-noise suppression, especially in noisy environments. \[S82\] \[S84\] 
+- **Cautions:** Vendor-only source. Treat as unverified. \[S82\] performance claims should be independently verified.  \[S84\] 
+- **Sources:** S82, S84 | **Confidence:** C (0.60)
 
 #### HKB-048 A2DP
 
@@ -643,33 +642,33 @@ Same template and confidence rubric as Section 0. Source IDs S49 onward are in S
 
 #### HKB-052 Latency
 
-- **Definition:** Delay between an audio event and when you hear it. \[S88\]
-- **Consumer Meaning:** Matters for games and video sync. Bluetooth generally lags behind 2.4 GHz and wired. \[S88\]
-- **Technical Notes:** Quoted ranges vary widely, for example SBC at 100-200 ms and aptX LL at about 40 ms. \[S89\]
-- **Common Marketing Claims:** "Ultra-low latency". \[S92\]
-- **Comparison Guidance:** Prefer independent measurements. Support for low-latency codecs is inconsistent. \[S88\]
-- **Cautions:** Most figures come from retail or marketing blogs. \[S91\]
-- **Sources:** S88, S89, S91, S92 | **Confidence:** C (0.55)
+- **Definition:** Delay between an audio signal being transmitted and being heard. \[S88\]\[S91\]
+- **Consumer Meaning:** Lower latency improves audio-video sync and responsiveness in gaming. Wired and 2.4 GHz dongle connections generally have lower latency than Bluetooth. \[S88\]\[S91\]
+- **Technical Notes:** Latency depends on the connection type, codec, audio processing, and source device. RTINGS reports that aptX Adaptive (Low Latency) can significantly reduce Bluetooth latency, while 2.4 GHz dongles often achieve lower latency still. \[S91\]
+- **Common Marketing Claims:** "Ultra-low latency", "low-latency gaming audio". \[S92\]
+- **Comparison Guidance:** Prefer independent measurements. Compare latency under the same test conditions, as results can vary by codec, source device, and measurement method. \[S91\]
+- **Cautions:** Latency figures are setup-dependent and may differ across devices, operating systems, codecs, and test methodologies. \[S91\]
+- **Sources:** S88, S91, S92 | **Confidence:** B- (0.70)
 
 #### HKB-053 2.4 GHz Wireless Dongle (Dual-Mode)
 
-- **Definition:** A proprietary USB dongle link that bypasses Bluetooth. Many headsets add Bluetooth as a second mode. \[S88\]\[S89\]
-- **Consumer Meaning:** Better for competitive gaming. Bluetooth is fine for music and calls. \[S89\]
-- **Technical Notes:** Figures of 12-28 ms appear, from lower-quality sources. \[S91\]
-- **Common Marketing Claims:** "As low as 20 ms". \[S92\]
-- **Comparison Guidance:** Confirm the dongle is in the box and works with your platform.
-- **Cautions:** Some listings mislabel dongle-only headsets as Bluetooth-compatible. \[S91\]
-- **Sources:** S88, S89, S91 | **Confidence:** C (0.58)
+- **Definition:** A proprietary wireless connection that uses a USB dongle instead of Bluetooth; many gaming headsets also support Bluetooth as a secondary mode. [S88]
+- **Consumer Meaning:** Usually provides lower latency than Bluetooth, making it preferable for gaming and other latency-sensitive use cases. [S91]
+- **Technical Notes:** RTINGS measured many gaming headsets at roughly 20-40 ms latency over 2.4 GHz dongles, with performance generally better than standard Bluetooth connections. [S91]
+- **Common Marketing Claims:** "Ultra-low latency", "2.4 GHz gaming wireless". [S92]
+- **Comparison Guidance:** Verify that a USB dongle is included and supported on your target platform. Compare measured latency rather than relying on advertised figures. [S91]
+- **Cautions:** Actual latency depends on the headset, dongle implementation, source device, and test conditions. Some products may support both Bluetooth and dongle modes with different performance. [S91]
+- **Sources:** S88, S91, S92 | **Confidence:** B- (0.72)
 
 #### HKB-054 Low-Latency / Gaming Mode (Bluetooth)
 
-- **Definition:** A mode on Bluetooth earbuds that reduces delay, distinct from a 2.4 GHz link. \[S90\]
-- **Consumer Meaning:** Better for phone games. \[S90\]
-- **Technical Notes:** One vendor claims about 60 ms. \[S92\]
-- **Common Marketing Claims:** "Gaming mode". \[S90\]
-- **Comparison Guidance:** A real 2.4 GHz connection performed best in one test. \[S90\]
-- **Cautions:** Vendor figure only.
-- **Sources:** S90, S92 | **Confidence:** C (0.50)
+- **Definition:** A Bluetooth mode or configuration intended to reduce audio delay for gaming and other latency-sensitive applications. [S90][S91]
+- **Consumer Meaning:** Helps improve audio responsiveness in games and reduce audio-video sync delay. [S90][S91]
+- **Technical Notes:** Performance depends on the Bluetooth codec and implementation. Low-latency codecs such as aptX Adaptive (Low Latency) can significantly reduce delay, but Bluetooth generally remains higher latency than dedicated 2.4 GHz wireless dongles. [S91]
+- **Common Marketing Claims:** "Gaming Mode", "Low Latency Mode", "Game Mode". [S90][S92]
+- **Comparison Guidance:** Verify whether low-latency mode is supported and compare independent latency measurements when available. A dedicated 2.4 GHz connection generally offers lower latency. [S91]
+- **Cautions:** Actual latency varies by codec, source device, firmware, and implementation. Marketing claims may not reflect real-world performance. [S91]
+- **Sources:** S90, S91, S92 | **Confidence:** B- (0.68)
 
 ### Spatial Audio
 
@@ -757,23 +756,23 @@ Same template and confidence rubric as Section 0. Source IDs S49 onward are in S
 
 #### HKB-063 dB(A)
 
-- **Definition:** Decibels of sound pressure level measured with the A-weighting network. \[S101\]
-- **Consumer Meaning:** The unit used in safe-listening limits. \[S101\]
-- **Technical Notes:** A-weighting approximates loudness at low levels. \[S101\]
+- **Definition:** Decibels of sound pressure level measured with the A-weighting network. \[S101\] which adjusts measurements to better reflect human hearing sensitivity. \[S89\]
+- **Consumer Meaning:** The unit most commonly used in safe-listening limits, noise-exposure guidance, and hearing-protection recommendations. \[S89\] \[S101\]
+- **Technical Notes:** A-weighting de-emphasizes low and very high frequencies to approximate perceived loudness and is widely used for sound-exposure assessment. Sounds with the same dB SPL value may have different dB(A) values because frequency content affects the weighting. \[S89\] \[S101\]
 - **Common Marketing Claims:** n/g
-- **Comparison Guidance:** Do not mix dB SPL and dB(A) without conversion.
-- **Cautions:** Conversion between dB SPL and dB(A) is context dependent.
-- **Sources:** S101 | **Confidence:** A (0.85)
+- **Comparison Guidance:** Do not compare dB(A) directly with unweighted dB SPL values. Check whether measurements were A-weighted before making comparisons. \[S89\]
+- **Cautions:** Conversion between dB SPL and dB(A) is context dependent because the difference depends on the sound's frequency content. \[S101\]\[S89\]
+- **Sources:** S89, S101 | **Confidence:** B (0.80)
 
 #### HKB-064 SPL (Sound Pressure Level)
 
-- **Definition:** Logarithm, in decibels, of the ratio of sound pressure to a reference pressure. \[S101\]
-- **Consumer Meaning:** How loud something is. Used in sensitivity and distortion tests. \[S50\]\[S16\]
-- **Technical Notes:** n/g beyond the definition.
+- **Definition:** The physical measure of sound pressure expressed in decibels, referenced to a standard pressure level. \[S89\] \[S101\]
+- **Consumer Meaning:** A measurement of the physical intensity of a sound. Higher SPL generally means a louder sound, although perceived loudness also depends on frequency and human hearing sensitivity \[S50\]\[S89\]\[S16\]
+- **Technical Notes:** SPL quantifies sound pressure itself, whereas loudness is the subjective perception of that sound. Weighting systems such as A-weighting may be applied when measurements are intended to better reflect human hearing. \[S89\]
 - **Common Marketing Claims:** n/g
-- **Comparison Guidance:** Check the reference condition.
-- **Cautions:** The reference value in S101 appears garbled. Verify against a primary source.
-- **Sources:** S16, S50, S101 | **Confidence:** B (0.75)
+- **Comparison Guidance:** Check the reference condition and whether values are reported as unweighted SPL or with a weighting filter such as dB(A). \[S89\]
+- **Cautions:** The reference value in S101 appears garbled. Verify against a primary source. SPL and dB(A) measurements should not be treated as interchangeable. \[S101\]\[S89\]
+- **Sources:** S16, S50, S89, S101 | **Confidence:** B (0.75)
 
 #### HKB-065 Volume-Limited Headphones
 
@@ -873,13 +872,13 @@ Same template and confidence rubric as Section 0. Source IDs S49 onward are in S
 
 #### HKB-074 LHDC
 
-- **Definition:** A codec reported to be certified for Hi-Res Audio Wireless alongside LDAC. \[S12\]
-- **Consumer Meaning:** Less widely supported. n/g
-- **Technical Notes:** One 2026 source says up to 24-bit/192 kHz at 900 kbps or more in theory. \[S41\]
-- **Common Marketing Claims:** "Hi-res". \[S12\]
-- **Comparison Guidance:** Do not use without a primary source.
-- **Cautions:** Two weak sources. Treat as D.
-- **Sources:** S12, S41 | **Confidence:** D (0.45)
+- **Definition:** LHDC (Low-Latency and High-Definition Audio Codec) is a Bluetooth audio codec developed by Savitech for high-resolution wireless audio transmission. \[S114\]\[S12\]
+- **Consumer Meaning:** A high-quality Bluetooth codec often positioned as an alternative to Sony LDAC. \[S114\]
+- **Technical Notes:** Supports up to 24-bit / 96 kHz audio and transmission rates up to approximately 900 kbps in commonly cited specifications. \[S114\]
+- **Common Marketing Claims:** "Hi-Res Audio Wireless", "LHDC". \[S114\]
+- **Comparison Guidance:** Verify support on both the source device and headphones before assuming availability. \[S12\]
+- **Cautions:** Support remains less common than SBC, AAC, aptX, or LDAC. \[S12\]
+- **Sources:** S12, S114 | **Confidence:** B- (0.68)
 
 #### HKB-075 Sample Rate and Bit Depth
 
@@ -894,22 +893,22 @@ Same template and confidence rubric as Section 0. Source IDs S49 onward are in S
 #### HKB-076 Lossless vs Lossy (Bluetooth)
 
 - **Definition:** SBC, AAC and aptX are typically lossy at 16-bit/44.1 kHz. \[S13\] LDAC at 909 kbps can stream 16-bit/44.1 kHz losslessly. \[S12\] aptX Lossless is lossless at 16-bit/44.1 kHz. \[S8\]
-- **Consumer Meaning:** "Lossless" is only true in specific modes. \[S12\]\[S8\]
+- **Consumer Meaning:** "Lossless" is only true in specific modes. A lossless music subscription does not automatically provide lossless playback over Bluetooth. \[S12\]\[S8\]
 - **Technical Notes:** Bluetooth cannot pass hi-res content unaltered. \[S11\]
 - **Common Marketing Claims:** "Lossless over Bluetooth". \[S7\]
 - **Comparison Guidance:** Check mode, device pairing and bit rate.
-- **Cautions:** Claims often drop to lossy in poor radio conditions. \[S41\]
-- **Sources:** S7, S8, S11, S12, S13, S41 | **Confidence:** C (0.62)
+- **Cautions:** Even when music is streamed from a lossless source such as ALAC or FLAC, Bluetooth transmission is usually re-encoded into the active Bluetooth codec. Therefore, most Bluetooth listening remains lossy unless a lossless Bluetooth codec mode is supported and active. \[S12\]
+- **Sources:** S7, S8, S11, S12, S13 | **Confidence:** C (0.62)
 
 #### HKB-077 Dual Audio
 
-- **Definition:** One source streaming to two sound devices at once. \[S48\]
-- **Consumer Meaning:** Share audio with two headphones or two speakers. \[S48\]
-- **Technical Notes:** RTINGS groups it with multipoint under Bluetooth 5.0. \[S28\]
-- **Common Marketing Claims:** n/g
-- **Comparison Guidance:** Do not confuse with multipoint.
-- **Cautions:** Thin sourcing. Treat as D.
-- **Sources:** S28, S48 | **Confidence:** D (0.45)
+- **Definition:** A feature that allows one source device to send the same audio stream to two Bluetooth audio devices simultaneously. \[S28\] \[S48\] \[S113\]
+- **Consumer Meaning:** Lets two people listen to the same music, movie, or other audio source at the same time using separate headphones or speakers.\[S28\] \[S48\] \[S113\]
+- **Technical Notes:** Dual Audio is primarily a source-device feature rather than a headphone feature. Support depends on the phone, tablet, TV, operating system, and Bluetooth implementation. \[S113\]
+- **Common Marketing Claims:** "Dual Audio", "Dual Bluetooth Audio", "Share Audio". \[S113\]
+- **Comparison Guidance:** Do not confuse with multipoint. Dual Audio is one source → two receivers; multipoint is one headphone → two source devices.\[S28\] \[S48\]  \[S113\]
+- **Cautions:** Availability varies by device and operating system.\[S28\] Minor synchronization differences between receivers may occur. \[S113\]
+- **Sources:** S28, S48, S113 | **Confidence:** B- (0.70)
 
 #### HKB-078 Bluetooth 5.0
 
@@ -921,15 +920,16 @@ Same template and confidence rubric as Section 0. Source IDs S49 onward are in S
 - **Cautions:** Range is open-air, not indoors.
 - **Sources:** S28, S48 | **Confidence:** B (0.75)
 
-#### HKB-079 Isochronous Channels (CIS and BIS)
+#### HKB-079 L2HC
 
-- **Definition:** New LE Audio transport replacing SCO and ACL for audio, in unicast (CIS) and broadcast (BIS) forms. \[S32\]
-- **Consumer Meaning:** Underpins multi-stream and Auracast. \[S34\]
-- **Technical Notes:** The Core Specification added LE Isochronous Channels in December 2019. \[S117\]
-- **Common Marketing Claims:** n/g
-- **Comparison Guidance:** Not shown on spec sheets.
-- **Cautions:** n/g
-- **Sources:** S32, S34, S117 | **Confidence:** B (0.80)
+- **Definition:** Huawei's proprietary wireless audio codec designed for compatible Huawei devices. [S114]
+- **Consumer Meaning:** Provides advanced audio features only when both the source device and headphones support Huawei's ecosystem. [S114]
+- **Technical Notes:** Huawei documents tiers ranging from lossless 44.1 kHz / 16-bit audio up to higher-bandwidth modes reaching several Mbps, depending on hardware and connection conditions. [S114]
+- **Common Marketing Claims:** "Lossless", "Master Quality", "L2HC". [S114]
+- **Comparison Guidance:** Verify support on both devices; L2HC is not broadly available outside Huawei products. [S114]
+- **Cautions:** Performance and feature availability depend heavily on device compatibility and operating mode. [S114]
+- **Sources:** S114
+- **Confidence:** C+ (0.65)
 
 #### HKB-080 Auracast Assistant
 
@@ -943,18 +943,16 @@ Same template and confidence rubric as Section 0. Source IDs S49 onward are in S
 
 ## 6. Pass 2 source conflicts and flags
 
-- **Latency:** SBC quoted at 100-200 ms by retail blogs, 150-300 ms by another, and aptX LL at about 40 ms. Treat all as indicative. \[S89\]\[S91\]
 - **MMCX vs 2-pin:** one source says MMCX is more secure, another says 2-pin seats more firmly. \[S103\]\[S104\]
 - **ENC:** one vendor describes anti-noise generation, others describe DSP filtering of the voice. \[S80\]\[S81\]
 - **THD:** one source gives a percentage-to-dB conversion that looks wrong. Recompute from 20 log10. \[S51\]
 - **Fast charge:** one retailer listing conflicts with the vendor's support page. \[S122\]\[S108\]
-- **Low-quality sources:** several latency figures come from Alibaba insight pages and a retail blog. They are marked C and should not be used for ranking. \[S91\]
 
 ## 7. Roster status after Pass 2
 
 **Total entries: 80** (HKB-001 to HKB-080). Items below from the original roster are now covered by an entry above, though some only partially.
 
-**Now covered:** THD, THD+N, SNR, Soundstage, Imaging, Harman target curve, Frequency range, Open-back, Closed-back, Semi-open, Over-ear, On-ear, In-ear, True wireless, Open-ear, Adaptive ANC, Transparency Mode, Ambient Sound, ANC depth claims, ENC, Beamforming, AI Noise Reduction, A2DP, AVRCP, HFP, HSP, mSBC, Wideband speech, Latency, 2.4 GHz dongle, Dual-mode, Game Mode, Spatial Audio, Dolby Atmos, Head tracking, HRTF, Binaural, Virtual surround, EN 50332, Safe volume limit, dB(A), 3.5 mm, 2.5 mm, 4.4 mm balanced, MMCX, 2-pin, Detachable cable, Battery life, Charging case, Fast charge, Qi, USB-C charging, Battery capacity, Snapdragon Sound, LHDC, Sample rate, Bit depth, Lossless, Lossy, Dual audio, Bluetooth 5.0, CIS, BIS, Auracast Assistant, IEC 60529, IPX4, IPX7, IP57, Hi-Res Audio Wireless.
+**Now covered:** THD, THD+N, SNR, Soundstage, Imaging, Harman target curve, Frequency range, Open-back, Closed-back, Semi-open, Over-ear, On-ear, In-ear, True wireless, Open-ear, Adaptive ANC, Transparency Mode, Ambient Sound, ANC depth claims, ENC, Beamforming, AI Noise Reduction, A2DP, AVRCP, HFP, HSP, mSBC, Wideband speech, Latency, 2.4 GHz dongle, Dual-mode, Game Mode, Spatial Audio, Dolby Atmos, Head tracking, HRTF, Binaural, Virtual surround, EN 50332, Safe volume limit, dB(A), 3.5 mm, 2.5 mm, 4.4 mm balanced, MMCX, 2-pin, Detachable cable, Battery life, Charging case, Fast charge, Qi, USB-C charging, Battery capacity, Snapdragon Sound, LHDC, Sample rate, Bit depth, Lossless, Lossy, Dual audio, Bluetooth 5.0, L2HC, Auracast Assistant, IEC 60529, IPX4, IPX7, IP57, Hi-Res Audio Wireless.
 
 **Remaining roster (names only, no content):**
 
@@ -1015,13 +1013,14 @@ Same template and confidence rubric as Section 0. Source IDs S49 onward are in S
 - S81 SlashGear, ANC vs ENC. https://www.slashgear.com/1988625/anc-vs-enc-noise-cancellation-pros-cons
 - S82 Baseus, Mic array blog (vendor). https://www.baseus.com/blogs/content/how-a-5-mic-ai-array-creates-crystal-clear-call-quality
 - S83 Shokz, Best earbuds guide (vendor). https://uk.shokz.com/blogs/guides/what-hifi-best-earbuds
+- S84, The true value of noise canceling software. https://neep.com/the-true-value-of-noise-canceling-software/
 - S85 Espressif, Bluetooth profiles. https://docs.espressif.com/projects/esp-idf/en/v6.1/esp32/api-guides/classic-bt/profiles-protocols.html
 - S86 Wikiwand, A2DP. https://wikiwand.com/en/A2DP
 - S87 NTI Audio, Testing Bluetooth. https://www.nti-audio.com/en/support/know-how/how-to-test-bluetooth-devices
 - S88 Engadget, Bluetooth for gaming. https://www.engadget.com/2240120/bluetooth-headset-skip-for-better-gaming-experience/
-- S89 Evetech, Reducing audio lag. https://evezone.evetech.co.za/deep-dives/how-to-reduce-audio-lag-when-using-a-wireless-gaming-headset
+- S89 Rtings, How loud is too loud. https://www.rtings.com/headphones/learn/how-loud-is-too-loud
 - S90 Digital Trends, Gaming mode test. https://digitaltrends.com/?p=3138306
-- S91 Alibaba Product Insights, Latency (low quality). https://www.alibaba.com/product-insights/wireless-gaming-headset-vs-wired-is-latency-still-an-issue.html
+- S91 Rtings, Latency. https://www.rtings.com/headphones/learn/research/latency
 - S92 HotHardware, Razer Hammerhead Pro. https://hothardware.com/news/razer-hammerhead-pro-hyperspeed-thx-earbuds-dongle-gaming
 - S93 Bose, What is spatial audio. https://www.bose.com/stories/what-is-spatial-audio
 - S94 IEEE TechNav, Spatial audio. https://technav.ieee.org/topic/spatial-audio/
@@ -1043,6 +1042,8 @@ Same template and confidence rubric as Section 0. Source IDs S49 onward are in S
 - S110 Best Buy Canada, Jabra Elite 85t review. https://blog.bestbuy.ca/?p=221272
 - S111 iFixit, Galaxy Buds Live. https://www.ifixit.com/Topic/Samsung\_Galaxy\_Buds\_Live
 - S112 Logitech, Zone True Wireless. https://logitech.com/zonetruewireless
+- S113 Shokz, Bluetooth multipoint vs dual audio. https://ca.shokz.com/blogs/news/bluetooth-multipoint-vs-dual-audio
+- S114 Hiby Wiki, Bluetooth A2DP Codec. https://guide.hiby.com/en/docs/knowledge/bluetooth/a2dp_codec/
 - S115 Philips, earbuds spec sheet. https://www.documents.philips.com/assets/20231204/87bbc0e8ac8d46f78a72b0ce0049413e.pdf
 - S116 Tom's Guide, Earbud battery life. https://www.tomsguide.com/opinion/i-test-headphones-and-these-5-wireless-earbuds-have-the-best-battery-life
 - S117 Bluetooth SIG, LE Audio architecture (Dec 2019). https://bluetooth.com/?p=85903
